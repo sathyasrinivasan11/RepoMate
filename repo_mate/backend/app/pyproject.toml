@@ -1,0 +1,77 @@
+[tool.poetry]
+name = "app"
+version = "0.1.0"
+description = "A sample fastapi project created with create-fastapi-project"
+authors = [ "Your Name <your@email.com>",]
+readme = "README.md"
+[[tool.poetry.packages]]
+include = "app"
+
+[tool.black]
+line-length = 88
+target-version = [ "py37", "py38", "py39", "py310", "py311", "py312", "py313", "py314",]
+exclude = "((.eggs | .git | .pytest_cache | build | dist))"
+
+[tool.ruff]
+line-length = 88
+exclude = [ ".git", "__pycache__", ".mypy_cache", ".pytest_cache",]
+select = [ "E", "W", "F", "C", "B",]
+ignore = [ "B904", "B006", "E501", "B008", "C901",]
+
+[tool.mypy]
+warn_return_any = true
+warn_unused_configs = true
+ignore_missing_imports = true
+exclude = [ "alembic", "__pycache__",]
+
+[tool.build-system]
+requires = [ "poetry-core",]
+build-backend = "poetry.core.masonry.api"
+
+[tool.poetry.dependencies]
+python = ">=3.10,<3.15"
+fastapi = "*"
+uvicorn = "*"
+sqlmodel = "*"
+sqlalchemy = "*"
+sqlalchemy-utils = "*"
+alembic = "*"
+asyncpg = "*"
+redis = "*"
+celery = "*"
+celery-sqlalchemy-scheduler = "*"
+fastapi-async-sqlalchemy = "*"
+fastapi-cache2 = "*"
+fastapi-limiter = "*"
+fastapi-pagination = "*"
+greenlet = "*"
+httpx = "*"
+jinja2 = "*"
+python-jose = { version = "*", extras = ["cryptography"] }
+python-multipart = "*"
+cryptography = "*"
+passlib = "*"
+typing-extensions = "*"
+asyncer = "*"
+langchain = "*"
+langchain_openai = "*"
+transformers = "*"
+minio = "*"
+pandas = "*"
+pillow = "*"
+pydantic = { version = "*", extras = ["email"] }
+pydantic-settings = "*"
+pytz = "*"
+
+
+
+
+[tool.poetry.dev-dependencies]
+pytest = "*"
+pytest-asyncio = "*"
+black = "*"
+ruff = "*"
+mypy = "*"
+
+[tool.ruff.per-file-ignores]
+"__init__.py" = [ "F401",]
